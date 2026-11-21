@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type { CustomerAddress, CustomerProfile } from "@/lib/customers";
 import { CountrySelect } from "@/components/CountrySelect";
 import { PhoneInput } from "@/components/PhoneInput";
@@ -25,6 +25,7 @@ export function CheckoutAddressFields({
   profile: CustomerProfile | null;
 }) {
   const defaultAddressId = addresses.find((address) => address.isDefault)?.id ?? addresses[0]?.id ?? "";
+  const fieldsRef = useRef<HTMLDivElement>(null);
   const [selectedAddressId, setSelectedAddressId] = useState(defaultAddressId);
   const { deliveryMethod, setDeliveryMethod } = useCheckoutDelivery();
   const isOutsideHK = deliveryMethod === "outside_hk";
@@ -83,6 +84,11 @@ export function CheckoutAddressFields({
     window.localStorage.setItem("harmonylab-guest-checkout-v1", JSON.stringify(values));
   }, [guestHydrated, isGuest, values]);
 
+  // Notify totals after React updates the form, including restored and saved addresses.
+  useEffect(() => {
+    fieldsRef.current?.closest("form")?.dispatchEvent(new Event("checkout-address-change"));
+  }, [deliveryMethod, values.internationalCountry, values.region]);
+
   function updateValue(key: keyof typeof values, value: string) {
     setValues((current) => ({ ...current, [key]: value }));
   }
@@ -114,7 +120,7 @@ export function CheckoutAddressFields({
   }
 
   return (
-    <div className="checkout-address-fields">
+    <div className="checkout-address-fields" ref={fieldsRef}>
       <fieldset className="checkout-delivery-options">
         <legend>Delivery method</legend>
         {([

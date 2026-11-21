@@ -47,6 +47,9 @@ export function CheckoutTotals({
       const referralInput = form.elements.namedItem("referral_code");
       const referralCode =
         referralInput instanceof HTMLInputElement ? referralInput.value : "";
+      const fields = new FormData(form);
+      const country = fields.get("shipping_country");
+      const region = fields.get("shipping_region");
       controller?.abort();
       const requestController = new AbortController();
       controller = requestController;
@@ -55,7 +58,7 @@ export function CheckoutTotals({
         const response = await fetch("/api/checkout/quote", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ referralCode, deliveryMethod }),
+          body: JSON.stringify({ referralCode, deliveryMethod, country, region }),
           signal: requestController.signal,
         });
 
@@ -86,10 +89,12 @@ export function CheckoutTotals({
     }
 
     void updateQuote();
+    form.addEventListener("checkout-address-change", updateQuote);
     form.addEventListener("input", handleInput);
     form.addEventListener("change", handleInput);
 
     return () => {
+      form.removeEventListener("checkout-address-change", updateQuote);
       form.removeEventListener("input", handleInput);
       form.removeEventListener("change", handleInput);
       clearTimeout(timeoutId);

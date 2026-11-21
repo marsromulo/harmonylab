@@ -1,9 +1,10 @@
 import { getCartSummary } from "@/lib/cart";
 import { getCheckoutDiscountQuote } from "@/lib/discounts";
 import { getPickupQuote } from "@/lib/pickup";
+import { getShippingCountry } from "@/lib/countries";
 
 export async function POST(request: Request) {
-  let body: { referralCode?: unknown; deliveryMethod?: unknown };
+  let body: { referralCode?: unknown; deliveryMethod?: unknown; country?: unknown; region?: unknown };
 
   try {
     body = (await request.json()) as typeof body;
@@ -31,7 +32,10 @@ export async function POST(request: Request) {
 
   try {
     const quote = await getCheckoutDiscountQuote({
-      country: body.deliveryMethod === "outside_hk" ? "Outside Hong Kong" : "Hong Kong",
+      country: body.deliveryMethod === "outside_hk"
+        ? (typeof body.country === "string" && getShippingCountry(body.country)) || "Outside Hong Kong"
+        : "Hong Kong",
+      region: typeof body.region === "string" ? body.region.slice(0, 100) : "",
       currency,
       referralCode,
       subtotalCents: cart.subtotalCents,
