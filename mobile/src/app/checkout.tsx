@@ -111,6 +111,9 @@ export default function CheckoutScreen() {
     emptyGuestCheckoutDetails,
   );
   const isGuest = !session || session.user.is_anonymous === true;
+  const quoteAddress = !isGuest ? account?.addresses.find((address) => address.id === addressId) : undefined;
+  const quoteCountry = quoteAddress?.country ?? 'Hong Kong';
+  const quoteRegion = quoteAddress?.region ?? guestDetails.region;
 
   useEffect(() => {
     let active = true;
@@ -201,7 +204,7 @@ export default function CheckoutScreen() {
     const timer = setTimeout(() => {
       setQuoteLoading(true);
       publicApiRequest<CheckoutQuote>('/api/mobile/checkout/quote', {
-        body: JSON.stringify({ items, referralCode }),
+        body: JSON.stringify({ items, referralCode, country: quoteCountry, region: quoteRegion }),
         method: 'POST',
       })
         .then((result) => {
@@ -225,7 +228,7 @@ export default function CheckoutScreen() {
       active = false;
       clearTimeout(timer);
     };
-  }, [items, referralCode]);
+  }, [items, referralCode, quoteCountry, quoteRegion]);
 
   async function confirmPayment(orderNumber: string, checkoutSession = session) {
     if (!checkoutSession) return false;

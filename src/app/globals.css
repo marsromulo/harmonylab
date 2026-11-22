@@ -2996,6 +2996,10 @@ body {
   position: relative;
 }
 
+.admin-mobile-menu {
+  display: none;
+}
+
 .admin-menu {
   background: #fff;
   border: 1px solid #eee;
@@ -4484,6 +4488,41 @@ body {
     display: none;
   }
 
+  .admin-mobile-menu {
+    display: block;
+    background: #fff;
+    border-bottom: 1px solid #e9e6e2;
+    padding: 12px 18px;
+  }
+
+  .admin-mobile-menu summary {
+    cursor: pointer;
+    min-height: 44px;
+    padding: 12px;
+    border: 1px solid #e4ded8;
+    border-radius: 6px;
+    color: var(--admin-orange);
+    font-weight: 700;
+  }
+
+  .admin-mobile-menu summary:focus-visible,
+  .admin-mobile-menu a:focus-visible {
+    outline: 2px solid var(--admin-orange);
+    outline-offset: 2px;
+  }
+
+  .admin-mobile-menu nav {
+    padding-top: 12px;
+  }
+
+  .admin-mobile-menu .admin-nav-item {
+    min-height: 44px;
+  }
+
+  .admin-mobile-menu .admin-divider {
+    margin: 12px 0;
+  }
+
   .admin-main {
     padding: 18px;
   }
@@ -4509,6 +4548,12 @@ body {
 @media (max-width: 720px) {
   .admin-header {
     padding: 0 18px;
+    gap: 12px;
+  }
+
+  .admin-logo {
+    width: min(40vw, 220px);
+    min-width: 0;
   }
 
   .admin-top-actions {

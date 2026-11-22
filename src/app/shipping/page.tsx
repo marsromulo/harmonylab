@@ -31,9 +31,15 @@ export default function ShippingPage() {
           <section>
             <h2>Shipping Rates</h2>
             <p>
-              Shipping costs are calculated at checkout based on the delivery destination, order
-              size, and selected shipping method.
+              Delivery fees are charged in Hong Kong dollars:
             </p>
+            <ul>
+              <li>Hong Kong: HK$50; free for orders with a subtotal of HK$500 or more.</li>
+              <li>Macao (Macau): HK$50.</li>
+              <li>USA and Canada: HK$380.</li>
+              <li>Other countries: HK$180.</li>
+              <li>Office pickup: free.</li>
+            </ul>
             <p>
               Any applicable shipping fees will be clearly displayed before you complete your
               purchase.

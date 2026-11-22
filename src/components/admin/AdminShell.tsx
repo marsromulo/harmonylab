@@ -35,6 +35,27 @@ export async function AdminShell({ active, children }: AdminShellProps) {
   const displayName = getAdminDisplayName(user);
   const avatarUrl = getAdminAvatarUrl(user);
 
+  const navigation = (
+    <nav aria-label="Admin navigation">
+      {navItems.map((item) => (
+        <Link
+          className={active === item.key ? "admin-nav-item active" : "admin-nav-item"}
+          aria-current={active === item.key ? "page" : undefined}
+          href={item.href}
+          key={item.key}
+        >
+          <AdminIcon name={item.icon} />
+          {item.label}
+        </Link>
+      ))}
+      <div className="admin-divider" />
+      <Link className="admin-nav-item" href="/">
+        <AdminIcon name="dashboard" />
+        Storefront
+      </Link>
+    </nav>
+  );
+
   return (
     <div className="admin-page">
       <header className="admin-header">
@@ -79,25 +100,16 @@ export async function AdminShell({ active, children }: AdminShellProps) {
         </div>
       </header>
 
+      <details className="admin-mobile-menu">
+        <summary>Admin menu</summary>
+        {navigation}
+      </details>
+
       <div className="admin-layout">
         <aside className="admin-sidebar">
           <div className="admin-menu">
             <p className="admin-section-title">Admin Panel</p>
-            {navItems.map((item) => (
-              <Link
-                className={active === item.key ? "admin-nav-item active" : "admin-nav-item"}
-                href={item.href}
-                key={item.key}
-              >
-                <AdminIcon name={item.icon} />
-                {item.label}
-              </Link>
-            ))}
-            <div className="admin-divider" />
-            <Link className="admin-nav-item" href="/">
-              <AdminIcon name="dashboard" />
-              Storefront
-            </Link>
+            {navigation}
           </div>
         </aside>
 

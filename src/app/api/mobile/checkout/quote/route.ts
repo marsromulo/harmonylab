@@ -1,4 +1,5 @@
 import { getCheckoutDiscountQuote } from "@/lib/discounts";
+import { getShippingCountry } from "@/lib/countries";
 import { isMemberUser } from "@/lib/member-pricing";
 import { getMobileUser, getRequiredString, mobileJson, mobileOptions } from "@/lib/mobile-api";
 import { createSupabaseServiceRoleClient } from "@/lib/supabase/server";
@@ -116,7 +117,8 @@ export async function POST(request: Request) {
       .replace(/[^\w-]/g, "")
       .toUpperCase();
     const quote = await getCheckoutDiscountQuote({
-      country: "Hong Kong",
+      country: getShippingCountry(getRequiredString(body.country, 100)) || "Hong Kong",
+      region: getRequiredString(body.region, 100),
       currency,
       referralCode,
       subtotalCents,
