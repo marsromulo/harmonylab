@@ -57,6 +57,16 @@ export async function notifyAinettOrderReward(orderId: string) {
     throw new Error("Paid Harmony Lab order is missing a valid paid_at timestamp");
   }
 
+  const { data: items, error: itemsError } = await supabase
+    .from("order_items")
+    .select("product_name,quantity")
+    .eq("order_id", order.id)
+    .order("id");
+
+  if (itemsError) {
+    throw new Error(`Unable to load order items for AI.NETT reward: ${itemsError.message}`);
+  }
+
   const response = await fetch(config.url, {
     method: "POST",
     cache: "no-store",
@@ -67,6 +77,7 @@ export async function notifyAinettOrderReward(orderId: string) {
     body: JSON.stringify({
       order_id: order.id,
       order_number: order.order_number,
+      order_items: items ?? [],
       purchaser_name: order.customer_name?.trim() || null,
       referral_code: order.referral_code_entered,
       reward_amount: Number(order.referral_points_awarded ?? 0),
